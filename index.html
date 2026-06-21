@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MUJI APP</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #6d151d;
+    }
+
+    .phone {
+      position: relative;
+      width: 393px;
+      height: 852px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, .4);
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: none;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .screen::-webkit-scrollbar {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .screen img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .main-content {
+      position: relative;
+      container-type: inline-size;
+    }
+
+    .hotspot {
+      position: absolute;
+      z-index: 2;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .main-store {
+      top: calc(54cqw / 3.93);
+      left: calc(172cqw / 3.93);
+      width: calc(38cqw / 3.93);
+      height: calc(33cqw / 3.93);
+    }
+
+    .theme-return {
+      top: 52px;
+      left: 14px;
+      width: 65px;
+      height: 38px;
+    }
+
+    .nearby-store {
+      top: 115px;
+      left: 150px;
+      width: 88px;
+      height: 18px;
+    }
+
+    .product-search {
+      top: 147px;
+      left: 21px;
+      width: 351px;
+      height: 38px;
+    }
+
+    .store-return {
+      top: 58px;
+      left: 192px;
+      width: 58px;
+      height: 34px;
+    }
+
+    .store-search-return {
+      left: 162px;
+    }
+
+    .product-search-return {
+      left: 162px;
+    }
+
+    .view-detail {
+      top: 360px;
+      left: 215px;
+      width: 156px;
+      height: 37px;
+    }
+
+    .detail-back {
+      top: 98px;
+      left: 12px;
+      width: 42px;
+      height: 44px;
+    }
+
+    .detail-theme {
+      top: 58px;
+      left: 18px;
+      width: 76px;
+      height: 32px;
+    }
+
+    .detail-store {
+      top: 58px;
+      left: 174px;
+      width: 42px;
+      height: 32px;
+    }
+
+    .splash {
+      position: absolute;
+      z-index: 10;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 1;
+      transition: opacity 1s ease;
+    }
+
+    .phone.ready .splash {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @media (max-width: 393px), (max-height: 852px) {
+      .phone {
+        width: min(100vw, calc(100vh * 393 / 852));
+        height: min(100vh, calc(100vw * 852 / 393));
+      }
+
+      .theme-return {
+        top: calc(52 / 852 * 100%);
+        left: calc(14 / 393 * 100%);
+        width: calc(65 / 393 * 100%);
+        height: calc(38 / 852 * 100%);
+      }
+
+      .nearby-store {
+        top: calc(115 / 852 * 100%);
+        left: calc(150 / 393 * 100%);
+        width: calc(88 / 393 * 100%);
+        height: calc(18 / 852 * 100%);
+      }
+
+      .product-search {
+        top: calc(147 / 852 * 100%);
+        left: calc(21 / 393 * 100%);
+        width: calc(351 / 393 * 100%);
+        height: calc(38 / 852 * 100%);
+      }
+
+      .store-return {
+        top: calc(58 / 852 * 100%);
+        left: calc(192 / 393 * 100%);
+        width: calc(58 / 393 * 100%);
+        height: calc(34 / 852 * 100%);
+      }
+
+      .store-search-return {
+        left: calc(162 / 393 * 100%);
+      }
+
+      .product-search-return {
+        left: calc(162 / 393 * 100%);
+      }
+
+      .view-detail {
+        top: calc(360 / 852 * 100%);
+        left: calc(215 / 393 * 100%);
+        width: calc(156 / 393 * 100%);
+        height: calc(37 / 852 * 100%);
+      }
+
+      .detail-back {
+        top: calc(98 / 852 * 100%);
+        left: calc(12 / 393 * 100%);
+        width: calc(42 / 393 * 100%);
+        height: calc(44 / 852 * 100%);
+      }
+
+      .detail-theme {
+        top: calc(58 / 852 * 100%);
+        left: calc(18 / 393 * 100%);
+        width: calc(76 / 393 * 100%);
+        height: calc(32 / 852 * 100%);
+      }
+
+      .detail-store {
+        top: calc(58 / 852 * 100%);
+        left: calc(174 / 393 * 100%);
+        width: calc(42 / 393 * 100%);
+        height: calc(32 / 852 * 100%);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="phone" id="phone">
+    <div class="screen active" id="main-screen">
+      <div class="main-content">
+        <img src="Main VP.png" alt="">
+        <button class="hotspot main-store" type="button" data-screen="product-search-1" aria-label="매장 상품 찾기로 이동"></button>
+        <img src="Scroll.png" alt="">
+      </div>
+    </div>
+
+    <div class="screen" id="product-search-1">
+      <img src="Product search1.png" alt="">
+      <button class="hotspot theme-return" type="button" data-screen="main-screen" aria-label="테마 메인으로 돌아가기"></button>
+      <button class="hotspot nearby-store" type="button" data-screen="store-search" aria-label="근처 매장 찾기"></button>
+      <button class="hotspot product-search" type="button" data-screen="product-search-2" aria-label="상품명으로 검색하기"></button>
+    </div>
+
+    <div class="screen" id="product-search-2">
+      <img src="Product search2.png" alt="">
+      <button class="hotspot theme-return" type="button" data-screen="main-screen" aria-label="테마 메인으로 돌아가기"></button>
+      <button class="hotspot store-return product-search-return" type="button" data-screen="product-search-1" aria-label="상품 검색 화면으로 돌아가기"></button>
+      <button class="hotspot view-detail" type="button" data-screen="product-search-3" aria-label="자세히 보기"></button>
+    </div>
+
+    <div class="screen" id="product-search-3">
+      <img src="Product search3.png" alt="">
+      <button class="hotspot detail-back" type="button" data-screen="product-search-2" aria-label="상품 상세에서 검색 결과로 돌아가기"></button>
+      <button class="hotspot detail-theme" type="button" data-screen="main-screen" aria-label="테마 메인으로 돌아가기"></button>
+      <button class="hotspot detail-store" type="button" data-screen="product-search-1" aria-label="상품 검색 화면으로 돌아가기"></button>
+    </div>
+
+    <div class="screen" id="store-search">
+      <img src="Store search.png" alt="">
+      <button class="hotspot theme-return" type="button" data-screen="main-screen" aria-label="테마 메인으로 돌아가기"></button>
+      <button class="hotspot store-return store-search-return" type="button" data-screen="product-search-1" aria-label="상품 검색 화면으로 돌아가기"></button>
+    </div>
+
+    <img class="splash" src="splash.png" alt="">
+  </main>
+
+  <script>
+    const phone = document.getElementById("phone");
+    const screens = document.querySelectorAll(".screen");
+
+    function showScreen(screenId) {
+      screens.forEach((screen) => screen.classList.remove("active"));
+
+      const nextScreen = document.getElementById(screenId);
+      nextScreen.classList.add("active");
+      nextScreen.scrollTop = 0;
+    }
+
+    document.querySelectorAll("[data-screen]").forEach((hotspot) => {
+      hotspot.addEventListener("click", () => {
+        showScreen(hotspot.dataset.screen);
+      });
+    });
+
+    setTimeout(() => {
+      phone.classList.add("ready");
+    }, 3000);
+  </script>
+</body>
+</html>

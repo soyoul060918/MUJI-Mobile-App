@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MUJI APP</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #6d151d;
+    }
+
+    .phone {
+      position: relative;
+      width: 393px;
+      height: 852px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, .4);
+    }
+
+    .scroll {
+      width: 100%;
+      height: 100%;
+      overflow-y: hidden;
+      scrollbar-width: none;
+    }
+
+    .scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .phone.ready .scroll {
+      overflow-y: auto;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .splash {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 1;
+      transition: opacity 1s ease;
+    }
+
+    .phone.ready .splash {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @media (max-width: 393px), (max-height: 852px) {
+      .phone {
+        width: min(100vw, calc(100vh * 393 / 852));
+        height: min(100vh, calc(100vw * 852 / 393));
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="phone" id="phone">
+    <div class="scroll">
+      <img src="Main VP.png" alt="">
+      <img src="Scroll.png" alt="">
+    </div>
+    <img class="splash" src="splash.png" alt="">
+  </main>
+
+  <script>
+    setTimeout(() => {
+      document.getElementById("phone").classList.add("ready");
+    }, 3000);
+  </script>
+</body>
+</html>
